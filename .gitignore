@@ -1,0 +1,21 @@
+# Secrets & local runtime configs (NEVER commit!)
+.env
+.env.local
+.env.*.local
+
+# Generated client onboarding artifacts & ledger
+clients/
+dropzone/*
+!dropzone/.gitkeep
+
+# Local n8n state
+.n8n/
+.n8n-wsl/
+*.sqlite
+*.sqlite-*
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+*.lock

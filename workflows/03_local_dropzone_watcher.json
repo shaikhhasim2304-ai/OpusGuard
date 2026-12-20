@@ -1,0 +1,71 @@
+{
+  "id": "AutoOnboardDrop1",
+  "name": "AutoOnboard Pro - Local Dropzone Watcher",
+  "nodes": [
+    {
+      "parameters": {
+        "triggerOn": "folder",
+        "path": "/mnt/c/Users/Admin/.gemini/antigravity/scratch/autoonboard-n8n-pro/dropzone",
+        "events": [
+          "add",
+          "change"
+        ],
+        "options": {}
+      },
+      "id": "node-local-trigger",
+      "name": "Watch Local dropzone Folder",
+      "type": "n8n-nodes-base.localFileTrigger",
+      "typeVersion": 1,
+      "position": [220, 260]
+    },
+    {
+      "parameters": {
+        "command": "python3 \"/mnt/c/Users/Admin/.gemini/antigravity/scratch/autoonboard-n8n-pro/scripts/dropzone_processor.py\""
+      },
+      "id": "node-exec-dropzone",
+      "name": "Execute Dropzone Processor",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [480, 260]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = String($input.first().json.stdout || '{}').trim();\nreturn [{ json: JSON.parse(raw) }];"
+      },
+      "id": "node-parse-dropzone",
+      "name": "Parse Dropzone Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [720, 260]
+    }
+  ],
+  "connections": {
+    "Watch Local dropzone Folder": {
+      "main": [
+        [
+          {
+            "node": "Execute Dropzone Processor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Dropzone Processor": {
+      "main": [
+        [
+          {
+            "node": "Parse Dropzone Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "autoonboard-dropzone-v1"
+}

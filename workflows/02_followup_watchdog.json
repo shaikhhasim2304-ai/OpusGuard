@@ -1,0 +1,72 @@
+{
+  "id": "AutoOnboardWatch",
+  "name": "AutoOnboard Pro - 48h Follow-Up Watchdog",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "node-schedule-1h",
+      "name": "Every 1 Hour Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 260]
+    },
+    {
+      "parameters": {
+        "command": "python3 \"/mnt/c/Users/Admin/.gemini/antigravity/scratch/autoonboard-n8n-pro/scripts/followup_watchdog.py\""
+      },
+      "id": "node-exec-watchdog",
+      "name": "Run Watchdog Script",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [480, 260]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = String($input.first().json.stdout || '{}').trim();\nreturn [{ json: JSON.parse(raw) }];"
+      },
+      "id": "node-parse-watchdog",
+      "name": "Parse Watchdog Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [720, 260]
+    }
+  ],
+  "connections": {
+    "Every 1 Hour Schedule": {
+      "main": [
+        [
+          {
+            "node": "Run Watchdog Script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Watchdog Script": {
+      "main": [
+        [
+          {
+            "node": "Parse Watchdog Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "autoonboard-watchdog-v1"
+}
